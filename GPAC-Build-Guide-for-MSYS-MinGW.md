@@ -27,6 +27,7 @@ pacman -S mingw64/mingw-w64-x86_64-cmake
 pacman -S mingw64/mingw-w64-x86_64-python2
 pacman -S autoconf
 pacman -S automake
+pacman -S scons
 pacman -S msys/libtool
 pacman -S msys/gperf
 ```
