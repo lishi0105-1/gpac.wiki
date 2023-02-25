@@ -21,7 +21,6 @@ We need to install some development tools :
 ```
 pacman -S base-devel --needed
 pacman -S vim git yasm mercurial subversion
-
 pacman -S mingw-w64-x86_64-toolchain
 pacman -R cmake
 pacman -S mingw64/mingw-w64-x86_64-cmake
@@ -73,6 +72,21 @@ And then launch the dependencies build script, point the first argument to the g
 
 ```
 deps_mingw $  ./buildAndCopy.sh ../gpac
+```
+this step occur many wrongs
+1. expat version too old cannot download
+```
+vim zenbuild/zen-expat.sh
+# 2.1.0->2.4.0
+```
+2. git clone aom timeout
+download latest aom.tar.gz from ```https://aomedia.googlesource.com/aom```
+```
+#lazy_git_clone https://aomedia.googlesource.com/aom aom master
+mkdir aom
+pushDir aom
+tar -zxvf ../aom.tar.gz
+pushDir $WORK/src
 ```
 
 ...now go grab a cup of coffee, and after a while, hopefully, all the dependencies should be built and copied in the right place in the gpac directory.
